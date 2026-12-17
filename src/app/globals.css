@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #09131e;
+  --color-navy-900: #0f1d2e;
+  --color-navy-800: #172b42;
+  --color-navy-700: #223b58;
+  --color-charcoal-900: #1a2027;
+  --color-charcoal-700: #333c47;
+  --color-charcoal-500: #55606e;
+  --color-industrial-600: #c2410c;
+  --color-industrial-500: #ea580c;
+  --color-industrial-400: #f97316;
+  --color-surface-warm: #faf9f6;
+  --color-surface-light: #f2f4f7;
+  --color-surface-card: #ffffff;
+  --color-border-subtle: #dde2e8;
+  --font-sans: "Plus Jakarta Sans", "Inter", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--color-surface-warm);
+  color: var(--color-charcoal-900);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle industrial technical grid background for hero/header accents */
+.bg-industrial-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.bg-light-grid {
+  background-image:
+    linear-gradient(to right, rgba(15, 29, 46, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 29, 46, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-in {
+  animation: fadeSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-in-delay {
+  animation: fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-hero-in,
+  .animate-hero-in-delay {
+    animation: none;
+  }
+}
